@@ -1,0 +1,748 @@
+{
+    "description": "Definitions required for extended OCI",
+    "definitions": {
+        "EthanLog": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "loglevels": {
+                            "$ref": "defs.json#/definitions/ArrayOfStrings"
+                        }
+                    }
+                }
+            }
+        },
+        "AppServices": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "setMenu": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "AppServicesRdk": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "setMenu": {
+                            "type": "string"
+                        },
+                        "additionalPorts": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "defs.json#/definitions/uint16"
+                            }
+                        },
+                        "connLimit": {
+                            "$ref": "defs.json#/definitions/uint32"
+                        }
+                    }
+                }
+            }
+        },
+        "GPU": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "memory": {
+                            "$ref": "defs.json#/definitions/int32"
+                        }
+                    }
+                }
+            }
+        },
+        "IONMemory": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "defaultLimit": {
+                            "$ref": "defs.json#/definitions/uint64"
+                        },
+                        "heaps": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "required": [
+                                    "name",
+                                    "limit"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "limit": {
+                                        "$ref": "defs.json#/definitions/uint64"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "IPC": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "session": {
+                            "type": "string"
+                        },
+                        "system": {
+                            "type": "string"
+                        },
+                        "debug": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "Logging": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "required": [
+                        "sink"
+                    ],
+                    "properties": {
+                        "sink": {
+                            "type": "string"
+                        },
+                        "fileOptions": {
+                            "type": "object",
+                            "required": [
+                                "path",
+                                "limit"
+                            ],
+                            "properties": {
+                                "path": {
+                                    "type": "string"
+                                },
+                                "limit": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "journaldOptions": {
+                            "type": "object",
+                            "required": [
+                                "priority"
+                            ],
+                            "properties": {
+                                "priority": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "Networking": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "type": "string"
+                        },
+                        "ipv4": {
+                            "type": "boolean"
+                        },
+                        "ipv6": {
+                            "type": "boolean"
+                        },
+                        "dnsmasq": {
+                            "type": "boolean"
+                        },
+                        "portForwarding": {
+                            "type": "object",
+                            "properties": {
+                                "localhostMasquerade": {
+                                    "type": "boolean"
+                                },
+                                "hostToContainer": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "required": [
+                                            "port"
+                                        ],
+                                        "properties": {
+                                            "port": {
+                                                "$ref": "defs.json#/definitions/uint16"
+                                            },
+                                            "protocol": {
+                                                "type": "string"
+                                            }
+                                        }
+                                    }
+                                },
+                                "containerToHost": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "required": [
+                                            "port"
+                                        ],
+                                        "properties": {
+                                            "port": {
+                                                "$ref": "defs.json#/definitions/uint16"
+                                            },
+                                            "protocol": {
+                                                "type": "string"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "multicastForwarding": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "required": [
+                                    "ip",
+                                    "port"
+                                ],
+                                "properties": {
+                                    "ip": {
+                                        "type": "string"
+                                    },
+                                    "port": {
+                                        "$ref": "defs.json#/definitions/uint16"
+                                    }
+                                }
+                            }
+                        },
+                        "interContainer": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "required": [
+                                    "direction",
+                                    "port"
+                                ],
+                                "properties": {
+                                    "direction": {
+                                        "type": "string",
+                                        "enum": ["in", "out"]
+                                    },
+                                    "port": {
+                                        "$ref": "defs.json#/definitions/uint16"
+                                    },
+                                    "protocol": {
+                                        "type": "string",
+                                        "enum": ["tcp", "udp"]
+                                    },
+                                    "localhostMasquerade": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "Storage": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "loopback": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "required": [
+                                    "destination",
+                                    "flags",
+                                    "source"
+                                ],
+                                "properties": {
+                                    "destination": {
+                                        "type": "string"
+                                    },
+                                    "flags": {
+                                        "$ref": "defs.json#/definitions/int32"
+                                    },
+                                    "fstype": {
+                                        "type": "string"
+                                    },
+                                    "options": {
+                                        "$ref": "defs.json#/definitions/ArrayOfStrings"
+                                    },
+                                    "source": {
+                                        "type": "string"
+                                    },
+                                    "imgsize": {
+                                        "$ref": "defs.json#/definitions/int32"
+                                    },
+                                    "persistent": {
+                                        "type": "boolean"
+                                    },
+                                    "imgmanagement": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        },
+                        "dynamic": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "required": [
+                                    "destination",
+                                    "flags",
+                                    "source"
+                                ],
+                                "properties": {
+                                    "destination": {
+                                        "type": "string"
+                                    },
+                                    "flags": {
+                                        "$ref": "defs.json#/definitions/int32"
+                                    },
+                                    "options": {
+                                        "$ref": "defs.json#/definitions/ArrayOfStrings"
+                                    },
+                                    "source": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        },
+                        "mountOwner": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "required": [
+                                    "source"
+                                ],
+                                "properties": {
+                                    "source": {
+                                        "type": "string"
+                                    },
+                                    "user": {
+                                        "type": "string"
+                                    },
+                                    "group": {
+                                        "type": "string"
+                                    },
+                                    "recursive": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "Minidump": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "required": [
+                        "destinationPath"
+                    ],
+                    "properties": {
+                        "destinationPath": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "LocalTime": {
+            "type": "object",
+            "required": [
+                "required"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "setTZ" : {
+                            "type": "string"
+                        },
+                       "path" : {
+                               "type": "string"
+                       }
+                    }
+                }
+            }
+        },
+        "RtScheduling": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "rtlimit": {
+                            "$ref": "defs.json#/definitions/int32"
+                        },
+                        "rtdefault": {
+                            "$ref": "defs.json#/definitions/int32"
+                        }
+                    }
+                }
+            }
+        },
+        "HttpProxy": {
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "proxy": {
+                            "type": "object",
+                            "required": [
+                                "host",
+                                "port"
+                            ],
+                            "properties": {
+                                "host": {
+                                    "type": "string"
+                                },
+                                "port": {
+                                    "$ref": "defs.json#/definitions/uint16"
+                                }
+                            }
+                        },
+                        "ignoreProxy": {
+                            "$ref": "defs.json#/definitions/ArrayOfStrings"
+                        },
+                        "ignoreProxyOnBridge": {
+                            "type": "boolean"
+                        },
+                        "proxyRootCACert": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "Thunder": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "trusted": {
+                            "type": "boolean"
+                        },
+                        "bearerUrl": {
+                            "type": "string"
+                        },
+                        "connLimit": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            }
+        },
+        "DeviceMapper": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "devices": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "TestRdkPlugin": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "testData": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "OOMCrash": {
+            "type": "object",
+            "required": [
+                "required",
+                "data"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "required": [
+                        "path"
+                    ],
+                    "properties": {
+                        "path": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "Gamepad": {
+            "type": "object",
+            "required": [
+                "required"
+            ],
+            "properties": {
+                "required": {
+                    "type": "boolean"
+                },
+                "dependsOn": {
+                    "$ref": "defs.json#/definitions/ArrayOfStrings"
+                },
+                "data": {
+                    "type": "object",
+                    "properties": {}
+                }
+            }
+        },
+        "LegacyPlugins": {
+            "type": "object",
+            "properties": {
+                "EthanLog": {
+                    "$ref": "#/definitions/EthanLog"
+                },
+                "AppServices": {
+                    "$ref": "#/definitions/AppServices"
+                }
+            }
+        },
+        "RdkPlugins": {
+            "type": "object",
+            "properties": {
+                "appservicesrdk": {
+                    "$ref": "#/definitions/AppServicesRdk"
+                },
+                "ipc": {
+                    "$ref": "#/definitions/IPC"
+                },
+                "gpu": {
+                    "$ref": "#/definitions/GPU"
+                },
+                "ionmemory": {
+                    "$ref": "#/definitions/IONMemory"
+                },
+                "logging": {
+                    "$ref": "#/definitions/Logging"
+                },
+                "networking": {
+                    "$ref": "#/definitions/Networking"
+                },
+                "storage": {
+                    "$ref": "#/definitions/Storage"
+                },
+                "minidump": {
+                    "$ref": "#/definitions/Minidump"
+                },
+                "localtime": {
+                    "$ref": "#/definitions/LocalTime"
+                },
+                "rtscheduling": {
+                    "$ref": "#/definitions/RtScheduling"
+                },
+                "httpproxy": {
+                    "$ref": "#/definitions/HttpProxy"
+                },
+                "thunder": {
+                    "$ref": "#/definitions/Thunder"
+                },
+                "testrdkplugin": {
+                    "$ref": "#/definitions/TestRdkPlugin"
+                },
+                "oomcrash": {
+                    "$ref": "#/definitions/OOMCrash"
+                },
+                "devicemapper": {
+                    "$ref": "#/definitions/DeviceMapper"
+                },
+                "gamepad": {
+                    "$ref": "#/definitions/Gamepad"
+                }
+            }
+        }
+    }
+}
